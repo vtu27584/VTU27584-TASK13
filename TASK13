@@ -1,0 +1,42 @@
+import random 
+ 
+cards = { 
+    '2': 2, '3': 3, '4': 4, '5': 5, '6': 6, '7': 7, 
+    '8': 8, '9': 9, '10': 10, 'J': 11, 'Q': 12, 'K': 13, 'A': 14 
+} 
+ 
+deck = list(cards.keys()) 
+player_score = 0 
+computer_score = 0 
+ 
+print("=== Card Game: Find the Winning Strategy ===") 
+ 
+for round_num in range(1, 6): 
+    print(f"\nRound {round_num}") 
+    player_card = random.choice(deck) 
+    computer_card = random.choice(deck) 
+ 
+    print(f"Player draws: {player_card}") 
+    print(f"Computer draws: {computer_card}") 
+ 
+    if cards[player_card] > cards[computer_card]: 
+        print("➡ Player wins this round!") 
+        player_score += 1 
+    elif cards[player_card] < cards[computer_card]: 
+        print("➡ Computer wins this round!") 
+        computer_score += 1 
+    else: 
+        print("➡ It's a tie!") 
+ 
+print("\n=== Final Results ===") 
+print(f"Player Score: {player_score}") 
+print(f"Computer Score: {computer_score}") 
+ 
+if player_score > computer_score: 
+    print(" Players Strategy Wins!") 
+elif player_score < computer_score: 
+    print(" Computers Strategy Wins!") 
+else: 
+    print(" Its a Draw!") 
+ 
+print("\n Strategy Tip: Higher value cards like 'A', 'K', 'Q' improve winning chances!")
